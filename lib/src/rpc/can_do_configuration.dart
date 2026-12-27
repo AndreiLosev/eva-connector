@@ -1,5 +1,8 @@
-import 'package:eva_connector/src/eva-config/factory.dart';
+import 'package:eva_connector/src/eva-config/items/item_handler.dart';
+import 'package:eva_connector/src/eva-config/svcs/svc_handler.dart';
 
 abstract interface class CanDoConfiguration {
-  Factory get factory;
+  ItemHandler get itemHandler;
+
+  SvcHandler get svcHandler;
 }

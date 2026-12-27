@@ -23,7 +23,7 @@ mixin ItemClient on CanDoRpc, CanDoConfiguration {
     InvalidOid.checkOid(oid);
     final rpcRes = await coreCall('item.get_config', {'i': oid});
 
-    return factory.makeItem(rpcRes);
+    return itemHandler.makeItem(rpcRes);
   }
 
   Future<void> itemDeploy(List<Item> items) async {
@@ -31,7 +31,7 @@ mixin ItemClient on CanDoRpc, CanDoConfiguration {
   }
 
   Future<ActionResult> action(String oid, dynamic value) async {
-    if (factory.makeItem({'oid': oid}) is! Unit) {
+    if (itemHandler.makeItem({'oid': oid}) is! Unit) {
       throw InvalidOid('support only Unit: $oid');
     }
     final map = await coreCall('action', {
@@ -45,7 +45,7 @@ mixin ItemClient on CanDoRpc, CanDoConfiguration {
   }
 
   Future<Map> actionToggle(String oid) async {
-    if (factory.makeItem({'oid': oid}) is! Unit) {
+    if (itemHandler.makeItem({'oid': oid}) is! Unit) {
       throw InvalidOid('support only Unit: $oid');
     }
     return await coreCall('action.toggle', {'i': oid, 'wait': 5});
@@ -56,7 +56,7 @@ mixin ItemClient on CanDoRpc, CanDoConfiguration {
   }
 
   Future<void> lvarSet(String oid, {int? status, Object? value}) async {
-    if (factory.makeItem({'oid': oid}) is! Lvar) {
+    if (itemHandler.makeItem({'oid': oid}) is! Lvar) {
       throw InvalidOid('support only Lvar: $oid');
     }
     return switch ((status, value)) {
@@ -82,7 +82,7 @@ mixin ItemClient on CanDoRpc, CanDoConfiguration {
     List args = const [],
     Map<String, dynamic> kwargs = const {},
   }) async {
-    if (factory.makeItem({'oid': oid}) is! Lmacro) {
+    if (itemHandler.makeItem({'oid': oid}) is! Lmacro) {
       throw InvalidOid('support only Lmacro: $oid');
     }
     final map = await coreCall('run', {

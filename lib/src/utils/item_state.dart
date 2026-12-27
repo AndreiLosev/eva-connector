@@ -1,5 +1,5 @@
 import 'package:eva_connector/eva_connector.dart';
-import 'package:eva_connector/src/eva-config/factory.dart';
+import 'package:eva_connector/src/eva-config/items/item_handler.dart';
 import 'package:eva_connector/src/rpc/responses/item_response.dart';
 
 extension EvaTimeStampToDateTime on double {
@@ -17,7 +17,7 @@ class ItemState {
   ItemState(this.oid, this.status, this.value, this.t, this.ieid);
 
   factory ItemState.fromItemState(Map<String, dynamic> map) {
-    final oid = Factory().makeItem(map);
+    final oid = ItemHandler().makeItem(map);
 
     final t = (map['t'] as double).toDateTime();
     final ieid = (map['ieid'][0] as int, map['ieid'][1] as int);
@@ -32,7 +32,7 @@ class ItemState {
   }
 
   factory ItemState.fromItemResponse(ItemResponse res) {
-    final oid = Factory().makeItem(res.toMap());
+    final oid = ItemHandler().makeItem(res.toMap());
     return ItemState(oid, res.status, res.value, res.t.toDateTime(), res.ieid);
   }
 

@@ -3,7 +3,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:eva_connector/eva_connector.dart';
-import 'package:eva_connector/src/eva-config/factory.dart';
+import 'package:eva_connector/src/eva-config/items/item_handler.dart';
+import 'package:eva_connector/src/eva-config/svcs/svc_handler.dart';
 import 'package:eva_connector/src/rpc/by_industry/file_client.dart';
 import 'package:eva_connector/src/rpc/by_industry/item_client.dart';
 import 'package:eva_connector/src/rpc/by_industry/local_auth_client.dart';
@@ -33,10 +34,19 @@ class RpcClient extends _BaseClient
         Actions {
   final Config config;
 
-  RpcClient(super._rpc, super._factory, this.config);
+  RpcClient(
+    super._rpc,
+    super._itemHandler,
+    super._svcHandler,
+    this.config,
+  );
 
   RpcClient.short(this.config)
-    : super(busrt.Rpc(busrt.Bus(config.ideName)), Factory());
+    : super(
+        busrt.Rpc(busrt.Bus(config.ideName)),
+        ItemHandler(),
+        SvcHandler(),
+      );
 
   Future<void> connect() => _rpc.bus.connect(config.evaSoket);
 
@@ -45,14 +55,18 @@ class RpcClient extends _BaseClient
 
 class _BaseClient implements CanDoRpc, CanDoConfiguration {
   final busrt.Rpc _rpc;
-  final Factory _factory;
+  final ItemHandler _itemHandler;
+  final SvcHandler _svcHandler;
 
   final _subscribers = <String, FutureOr<void> Function(busrt.Frame f)>{};
 
   @override
-  Factory get factory => _factory;
+  ItemHandler get itemHandler => _itemHandler;
 
-  _BaseClient(this._rpc, this._factory) {
+  @override
+  SvcHandler get svcHandler => _svcHandler;
+
+  _BaseClient(this._rpc, this._itemHandler, this._svcHandler) {
     _rpc.onFrame = _onFraneHandler;
   }
 

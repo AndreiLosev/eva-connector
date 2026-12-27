@@ -7,7 +7,7 @@ mixin SvcClient on CanDoRpc, CanDoConfiguration {
   Future<BaseSvc> getSvcParam(String id) async {
     final rpcRes = await coreCall('svc.get_params', {'i': id});
 
-    return factory.makeSvc(id, rpcRes);
+    return svcHandler.makeSvc(id, rpcRes);
   }
 
   Future<List<SvcResponse>> getSvcList() async {
