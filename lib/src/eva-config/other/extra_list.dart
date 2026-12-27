@@ -12,8 +12,8 @@ class ExtraList {
       'after': afterDeploy.map((e) => e.toConfig()).toList(),
     },
     'undeploy': {
-      'before': beforeDeploy.map((e) => e.toConfig()).toList(),
-      'after': afterDeploy.map((e) => e.toConfig()).toList(),
+      'before': beforeUndeploy.map((e) => e.toConfig()).toList(),
+      'after': afterUndeploy.map((e) => e.toConfig()).toList(),
     },
   };
 
