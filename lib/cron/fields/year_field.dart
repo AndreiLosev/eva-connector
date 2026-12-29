@@ -27,7 +27,7 @@ class YearField extends CronField {
       return 'каждый год';
     }
     if (isSpecific) {
-      return 'в ${specificValue} году';
+      return 'в $specificValue году';
     }
     
     // Handle step expressions

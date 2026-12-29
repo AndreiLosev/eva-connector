@@ -2,7 +2,6 @@
 
 import 'package:eva_connector/cron_decoder.dart';
 import 'package:test/test.dart';
-import 'package:matcher/matcher.dart';
 
 void main() {
   group('CronDecoder', () {

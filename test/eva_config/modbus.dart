@@ -4,6 +4,7 @@ import 'package:eva_connector/src/eva-config/svcs/modbus_controller/action_map_i
 import 'package:eva_connector/src/eva-config/svcs/modbus_controller/enums.dart';
 import 'package:eva_connector/src/eva-config/svcs/modbus_controller/map_item.dart';
 import 'package:eva_connector/src/eva-config/svcs/modbus_controller/modbus_register.dart';
+import 'package:eva_connector/src/eva-config/svcs/modbus_controller/pull_item.dart';
 
 void main() {
   group('ModbusConfig', () {
@@ -42,12 +43,11 @@ void main() {
 
     test('toMap handles pull list correctly', () {
       final config = ModbusConfig();
-      config.pull.add((
-        count: 1,
-        unit: 1,
-        reg: Holding(12),
-        map: [MapItem("sensor:test")],
-      ));
+      config.pull.add(PullItem()
+        ..count = 1
+        ..unit = 1
+        ..reg = Holding(12)
+        ..map = [MapItem("sensor:test")]);
       final map = config.toMap();
       expect(map['pull'], isNotEmpty);
       expect(map['pull'][0]['count'], 1);

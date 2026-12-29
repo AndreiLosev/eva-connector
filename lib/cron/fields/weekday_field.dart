@@ -78,7 +78,7 @@ class WeekdayField extends CronField {
     }
 
     if (isSpecific) {
-      return '${_getWeekdayNameRu(specificValue!)}';
+      return _getWeekdayNameRu(specificValue!);
     }
 
     // Handle step expressions
@@ -106,10 +106,10 @@ class WeekdayField extends CronField {
 
     // Handle lists
     if (rawValue.contains(',')) {
-      return '${resolvedValues.map((w) => _getWeekdayNameRu(w)).join(", ")}';
+      return resolvedValues.map((w) => _getWeekdayNameRu(w)).join(", ");
     }
 
-    return '${resolvedValues.map((w) => _getWeekdayNameRu(w)).join(", ")}';
+    return resolvedValues.map((w) => _getWeekdayNameRu(w)).join(", ");
   }
 
   String _getWeekdayNameRu(int weekday) {
@@ -142,8 +142,6 @@ List<int> _parseField(String value, int min, int max) {
   final hashIndex = value.indexOf('#');
   if (hashIndex > 0) {
     final weekdayPart = value.substring(0, hashIndex);
-    final nPart = value.substring(hashIndex + 1);
-    final n = int.tryParse(nPart) ?? 1;
     var weekday = _parseSingleWeekday(weekdayPart, 1);
 
     // For now, we return the weekday number

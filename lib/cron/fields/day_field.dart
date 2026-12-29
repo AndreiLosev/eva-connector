@@ -42,7 +42,7 @@ class DayField extends CronField {
     }
 
     if (isSpecific) {
-      return '${_formatDay(specificValue!)}';
+      return _formatDay(specificValue!);
     }
     
     // Handle step expressions

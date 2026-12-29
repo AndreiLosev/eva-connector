@@ -1,8 +1,6 @@
 import 'package:eva_connector/eva_connector.dart';
 import 'package:eva_connector/src/eva-config/other/upload_handler.dart';
-import 'package:eva_connector/src/eva-config/other/upload_item.dart';
 import 'package:test/test.dart';
-import 'package:yaml/yaml.dart';
 
 void main() {
   group('UploadHandler', () {

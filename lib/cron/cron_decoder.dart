@@ -54,8 +54,6 @@ class CronDecoder {
   }
 
   String _buildTimeDescription(CronExpression cron) {
-    final sb = StringBuffer();
-    
     // Handle the case where hour is any (wildcard or ?)
     if (cron.hour.isAny || cron.hour.rawValue == '?') {
       // If both minute and second are any

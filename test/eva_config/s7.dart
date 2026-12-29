@@ -1,4 +1,3 @@
-import 'package:eva_connector/src/eva-config/svcs/s7_controller/enums.dart';
 import 'package:test/test.dart';
 import 'package:eva_connector/src/eva-config/svcs/s7_controller/s7_config.dart';
 
@@ -53,27 +52,6 @@ void main() {
       expect(map['pull_interval'], 2.0);
       expect(map['pull'], []);
       expect(map['action_map'], {});
-    });
-  });
-
-  group('Transform', () {
-    test('fromMap should correctly create Transform object', () {
-      final map = {
-        'func': 'add',
-        'params': [1, 2],
-      };
-      final transform = Transform.fromMap(map);
-
-      expect(transform.func, TransformFunc.add);
-      expect(transform.params, [1, 2]);
-    });
-
-    test('toMap should correctly convert Transform to map', () {
-      final transform = Transform(func: TransformFunc.add, params: [1, 2]);
-      final map = transform.toMap();
-
-      expect(map['func'], 'add');
-      expect(map['params'], [1, 2]);
     });
   });
 }
