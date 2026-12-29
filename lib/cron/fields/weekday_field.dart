@@ -52,18 +52,6 @@ class WeekdayField extends CronField {
     if (isAny) {
       return 'каждый день недели';
     }
-    if (isSpecific) {
-      return '${_getWeekdayNameRu(specificValue!)}';
-    }
-
-    // Handle step expressions
-    if (rawValue.contains('/')) {
-      final parts = rawValue.split('/');
-      if (parts[0] == '*' && parts.length == 2) {
-        final step = int.tryParse(parts[1]) ?? 1;
-        return 'каждые $step ${_getWeekdayEnding(step)}';
-      }
-    }
 
     // Handle L (last day of week in month)
     if (rawValue == 'L') {
@@ -87,6 +75,19 @@ class WeekdayField extends CronField {
       }
 
       return '${_getWeekdayNameRu(weekday)}#$n';
+    }
+
+    if (isSpecific) {
+      return '${_getWeekdayNameRu(specificValue!)}';
+    }
+
+    // Handle step expressions
+    if (rawValue.contains('/')) {
+      final parts = rawValue.split('/');
+      if (parts[0] == '*' && parts.length == 2) {
+        final step = int.tryParse(parts[1]) ?? 1;
+        return 'каждые $step ${_getWeekdayEnding(step)}';
+      }
     }
 
     // Handle W (nearest weekday) - not typically used in weekday field

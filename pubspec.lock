@@ -93,10 +93,10 @@ packages:
     dependency: transitive
     description:
       name: convertlib
-      sha256: ca27784a05075e104fa3dd228dcb544e399ebe9279895cd2beeffbe84ed01e86
+      sha256: "57c9536bb6d413ce0724494e0aa8cadeae564b4dc3524b8df583689f897beaf2"
       url: "https://pub.dev"
     source: hosted
-    version: "3.8.0"
+    version: "4.4.4"
   coverage:
     dependency: transitive
     description:
@@ -117,10 +117,10 @@ packages:
     dependency: "direct main"
     description:
       name: dartssh2
-      sha256: ce7347d76fd7115994f3785b3b7b7c61e957641faa01a2ce066699609f2b45be
+      sha256: c9adc044f62646bda97e288d0f8f28d12284615aa7f0aa33788e8e9f00302a50
       url: "https://pub.dev"
     source: hosted
-    version: "2.22.5"
+    version: "4.5.1"
   ffi:
     dependency: transitive
     description:
@@ -173,10 +173,10 @@ packages:
     dependency: "direct main"
     description:
       name: hashlib
-      sha256: fa06cb0c656de26310dfd77f2916d17e44a8eea463a85fc5d921ed7d94709323
+      sha256: e994998fcd22683958cdfb84b62e289e7de288a39bb7bb39611df89eb96b500b
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.4"
+    version: "4.2.6"
   http_multi_server:
     dependency: transitive
     description:
@@ -277,10 +277,10 @@ packages:
     dependency: transitive
     description:
       name: pinenacl
-      sha256: "57e907beaacbc3c024a098910b6240758e899674de07d6949a67b52fd984cbdf"
+      sha256: "75c313c8887b91e993e055740c865a25486db38e701aef9887a752a1ea2a19af"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.0"
+    version: "0.7.0"
   pointycastle:
     dependency: transitive
     description:
@@ -493,9 +493,9 @@ packages:
     dependency: "direct main"
     description:
       name: yaml_writer
-      sha256: "69651cd7238411179ac32079937d4aa9a2970150d6b2ae2c6fe6de09402a5dc5"
+      sha256: a4995acb7b60c1ecce349d494c75b5478f23aa4d19c7c20072125e595a5e25b9
       url: "https://pub.dev"
     source: hosted
-    version: "2.1.0"
+    version: "2.1.1"
 sdks:
   dart: ">=3.13.0 <4.0.0"

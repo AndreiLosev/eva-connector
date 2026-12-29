@@ -76,7 +76,7 @@ class CronDecoder {
       // Both minute and second are specific
       if (!(cron.minute.isAny || cron.minute.rawValue == '?') && 
           !(cron.second.isAny || cron.second.rawValue == '?')) {
-        return 'в ${cron.minute.humanReadable} ${cron.second.humanReadable}';
+        return 'каждый час ${cron.minute.humanReadable} ${cron.second.humanReadable}';
       }
     }
     
@@ -84,23 +84,23 @@ class CronDecoder {
     // If both minute and second are any
     if ((cron.minute.isAny || cron.minute.rawValue == '?') && 
         (cron.second.isAny || cron.second.rawValue == '?')) {
-      return 'каждый час в ${cron.hour.humanReadable}';
+      return cron.hour.humanReadable;
     }
     
     // If minute is any but second is specific
     if ((cron.minute.isAny || cron.minute.rawValue == '?') && 
         !(cron.second.isAny || cron.second.rawValue == '?')) {
-      return 'каждый час в ${cron.hour.humanReadable} ${cron.second.humanReadable}';
+      return '${cron.hour.humanReadable} ${cron.second.humanReadable}';
     }
     
     // If second is any but minute is specific
     if (!(cron.minute.isAny || cron.minute.rawValue == '?') && 
         (cron.second.isAny || cron.second.rawValue == '?')) {
-      return 'в ${cron.hour.humanReadable} ${cron.minute.humanReadable}';
+      return '${cron.hour.humanReadable} ${cron.minute.humanReadable}';
     }
     
     // All three are specific
-    return 'в ${cron.hour.humanReadable} ${cron.minute.humanReadable} ${cron.second.humanReadable}';
+    return '${cron.hour.humanReadable} ${cron.minute.humanReadable} ${cron.second.humanReadable}';
   }
 
   String _buildDateDescription(CronExpression cron) {

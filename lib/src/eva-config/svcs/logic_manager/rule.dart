@@ -47,11 +47,13 @@ class Rule {
     id = map['id'];
     oid = map['oid'];
     prop = Prop.fromString(map['prop'] ?? prop.name);
-    condition = map['condition'];
-    breakOnMatch = map['break'];
-    chilloutTime = map['chillout_time'];
+    condition = map['condition'] ?? condition;
+    breakOnMatch = map['break'] ?? breakOnMatch;
+    chilloutTime = map['chillout_time'] ?? chilloutTime;
     run = map['run'];
-    initial = (map['initial'] as String).toInitial();
+    initial = map['initial'] != null
+        ? (map['initial'] as String).toInitial()
+        : initial;
     block = map['block'];
     bit = map['bit'] as int?;
     args = map['args'] as List?;

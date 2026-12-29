@@ -6,6 +6,9 @@ class ExtraHandelr {
   ExtraList parseConfig(Map map) {
     final extraMap = map['content'][0]['extra'];
     final extraList = ExtraList();
+    if (extraMap is! Map) {
+      return extraList;
+    }
     final types = [
       ('deploy', 'before', extraList.beforeDeploy),
       ('deploy', 'after', extraList.afterDeploy),

@@ -124,7 +124,7 @@ void main() {
       });
 
       test('Multiple months', () {
-        final result = decoder.decode('0 0 12 1 * JAN,JUL *');
+        final result = decoder.decode('0 0 12 1 JAN,JUL ? *');
         expect(result, anyOf(contains('января'), contains('июля')));
       });
 

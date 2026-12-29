@@ -8,7 +8,9 @@ class UploadHandler {
 
   List<UploadItem>? parseFiles(Map map) {
     return (map['content'][0]['upload'] as List?)
-        ?.map((e) => UploadItem.fromConfig(e.cast()))
+        ?.map(
+          (e) => UploadItem.fromConfig(Map<String, String>.from(e as Map)),
+        )
         .toList();
   }
 

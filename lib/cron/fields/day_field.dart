@@ -23,6 +23,24 @@ class DayField extends CronField {
     if (isAny) {
       return 'каждый день';
     }
+
+    // Handle L (last day of month)
+    if (rawValue == 'L') {
+      return 'последний день месяца';
+    }
+
+    // Handle LW (last weekday of month)
+    if (rawValue == 'LW') {
+      return 'последний будний день месяца';
+    }
+
+    // Handle W (nearest weekday)
+    if (rawValue.endsWith('W')) {
+      final dayPart = rawValue.substring(0, rawValue.length - 1);
+      final day = int.tryParse(dayPart) ?? 1;
+      return '$day числа или ближайший будний';
+    }
+
     if (isSpecific) {
       return '${_formatDay(specificValue!)}';
     }
@@ -34,23 +52,6 @@ class DayField extends CronField {
         final step = int.tryParse(parts[1]) ?? 1;
         return 'каждые $step ${_getDayEnding(step)}';
       }
-    }
-    
-    // Handle L (last day of month)
-    if (rawValue == 'L') {
-      return 'последний день месяца';
-    }
-    
-    // Handle LW (last weekday of month)
-    if (rawValue == 'LW') {
-      return 'последний будний день месяца';
-    }
-    
-    // Handle W (nearest weekday)
-    if (rawValue.endsWith('W')) {
-      final dayPart = rawValue.substring(0, rawValue.length - 1);
-      final day = int.tryParse(dayPart) ?? 1;
-      return '$day числа или ближайший будний';
     }
     
     // Handle ranges
